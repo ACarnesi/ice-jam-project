@@ -1,0 +1,55 @@
+﻿using UnityEngine;
+using System.Collections;
+
+public class BlockController : MonoBehaviour {
+
+	public float swipeThreshold = 50f;
+
+	private SceneController sC;
+	private Vector2 mouseDownPos;
+
+	void Start()
+	{
+		NotificationCenter.Default.AddObserver("TouchDown", OnClickDown);
+		NotificationCenter.Default.AddObserver("TouchUp", OnClickUp);
+	}
+
+	public void OnClickDown(object o)
+	{
+		mouseDownPos.x = Input.mousePosition.x;
+		mouseDownPos.y = Input.mousePosition.y;
+	}
+
+	private void OnClickUp(object o)
+	{
+		Block currentBlock = (Block)o;
+		
+		if(currentBlock.moveDir == Block.MoveDirection.Horizontal)
+		{
+			//If the mouse was released left of where it was pressed, and it was outside the cancel threshold, move the block left. 
+			if(Input.mousePosition.x < mouseDownPos.x - swipeThreshold)
+			{
+				currentBlock.ActivateBlock(Vector3.left);
+			}
+			//If the mouse was released right of where it was pressed, and it was outside the cacnel threshold, move the block right.
+			else if(Input.mousePosition.x > mouseDownPos.x + swipeThreshold)
+			{
+				currentBlock.ActivateBlock(Vector3.right);
+			}
+		}
+
+		else
+		{
+			//If the mouse was released down of where it was pressed, and it was outside the cancel threshold, move the block down. 
+			if(Input.mousePosition.y < mouseDownPos.y - swipeThreshold)
+			{
+				currentBlock.ActivateBlock(Vector3.down);
+			}
+			//If the mouse was released up of where it was pressed, and it was outside the cacnel threshold, move the block up.
+			else if(Input.mousePosition.y > mouseDownPos.y + swipeThreshold)
+			{
+				currentBlock.ActivateBlock(Vector3.up);
+			}
+		}
+	}
+}
