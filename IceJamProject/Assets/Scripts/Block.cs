@@ -51,10 +51,11 @@ public class Block : MonoBehaviour
 	{
 		Vector3 moveDist = direction * speed * Time.deltaTime;
 
-		RaycastHit hitInfo;
-		Debug.DrawLine(transform.position, transform.position + direction * (moveDist.magnitude + raycastOffset), Color.red);
+		RaycastHit2D hitInfo;
 
-		if(Physics.Raycast(transform.position, direction, out hitInfo, moveDist.magnitude + raycastOffset))
+		hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x, this.transform.position.y), )
+
+		if(hitInfo.collider != null)
 		{
 			transform.position += (direction * (hitInfo.distance - raycastOffset - .0001f));
 			Debug.Log(hitInfo.distance);
