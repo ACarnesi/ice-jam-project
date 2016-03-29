@@ -15,11 +15,6 @@ public class SceneController : MonoBehaviour
 		NotificationCenter.Default.AddObserver("OnBlockEvent", SetInteractable);
 	}
 
-	public void SetInteractable(object o)
-	{
-		interactable = !interactable;
-	}
-
 	void Update()
 	{
 		#region 3D Implementation
@@ -123,39 +118,58 @@ public class SceneController : MonoBehaviour
 		}
 		#endif
 
-//		//Otherwise use touch input
-//		for(int i = 0; i < Input.touchCount; i++)
-//		{
-//			Touch myTouch = Input.GetTouch(0);
-//			if(myTouch.phase == TouchPhase.Began)
-//			{
-//				hitInfo = Physics2D.Raycast(new Vector2(Camera.main.ScreenToWorldPoint(myTouch).x,Camera.main.ScreenToWorldPoint(myTouch).y), Vector2.zero, 0f);
-//
-//				if(hitInfo.collider != null)
-//				{
-//					touchedObject = hitInfo.transform.gameObject;
-//
-//					if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
-//					{
-//						Block currentBlock = touchedObject.GetComponent<Block>();
-//						NotificationCenter.Default.PostNotification("TouchDown", currentBlock);
-//						Debug.Log(hitInfo.transform.gameObject.ToString());
-//					}
-//					else return;
-//				}
-//			}
-//
-//			if(myTouch.phase == TouchPhase.Ended)
-//			{
-//				if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
-//				{
-//					Block currentBlock = touchedObject.GetComponent<Block>();
-//					NotificationCenter.Default.PostNotification("TouchUp", currentBlock);
-//					Debug.Log("Notification Posted Up");
-//				}
-//			}
-//		}
+		//Otherwise use touch input
+		if(interactable)
+		{
+			for(int i = 0; i < Input.touchCount; i++)
+			{
+				Touch myTouch = Input.GetTouch(0);
+				if(myTouch.phase == TouchPhase.Began)
+				{
+					hitInfo = Physics2D.Raycast(new Vector2(Camera.main.ScreenToWorldPoint(myTouch.position).x,Camera.main.ScreenToWorldPoint(myTouch.position).y), Vector2.zero, 0f);
+					
+					if(hitInfo.collider != null)
+					{
+						touchedObject = hitInfo.transform.gameObject;
+						
+						if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+						{
+							Block currentBlock = touchedObject.GetComponent<Block>();
+							NotificationCenter.Default.PostNotification("TouchDown", currentBlock);
+						}
+						else return;
+					}
+				}
+				
+				if(myTouch.phase == TouchPhase.Ended)
+				{
+					if(touchedObject != null)
+					{
+						if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+						{
+							Block currentBlock = touchedObject.GetComponent<Block>();
+							NotificationCenter.Default.PostNotification("TouchUp", currentBlock);
+						}
+					}
+				}
+			}
+		}
+	}
+		
+	public void SetInteractable(object o)
+	{
+		interactable = !interactable;
 	}
 
+	public void ButtonExit()
+	{
+		#if UNITY_EDITOR
+		{
+			UnityEditor.EditorApplication.isPlaying = false;
+		}
+		#else
+		Application.Quit;
+		#endif
+	}
 
 }
