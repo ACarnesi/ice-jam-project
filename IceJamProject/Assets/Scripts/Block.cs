@@ -10,7 +10,7 @@ public class Block : MonoBehaviour
 
 	public bool isMoving = false;
 	public float raycastOffset;
-	public Vector3 direction;
+	public Vector2 direction;
 
 	void Start () 
 	{
@@ -38,28 +38,32 @@ public class Block : MonoBehaviour
 	}
 
 	//Move the block in the direction of the Vector passed in until it collides with another object
-	public void ActivateBlock(Vector3 d)
+	public void ActivateBlock(Vector2 d)
 	{
 		if(!isMoving)
 		{
 			direction = d;
 			isMoving = true;
+			NotificationCenter.Default.PostNotification("OnBlockEvent", null);
+			Debug.Log("dong");
 		}
 	}
 
 	private void MoveBlock()
 	{
-		Vector3 moveDist = direction * speed * Time.deltaTime;
+		Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
+
+		Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
 
 		RaycastHit2D hitInfo;
 
-		hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x, this.transform.position.y), )
-
+		hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset + .0001f)), this.transform.position.y + (direction.y * (raycastOffset + .0001f))), direction, moveDist.magnitude);
 		if(hitInfo.collider != null)
 		{
-			transform.position += (direction * (hitInfo.distance - raycastOffset - .0001f));
-			Debug.Log(hitInfo.distance);
+			transform.position += (vec3Dir * (hitInfo.distance - .0001f));
 			isMoving = false;
+			NotificationCenter.Default.PostNotification("OnBlockEvent", null);
+			Debug.Log("DING");
 		}
 		else
 		{

@@ -14,7 +14,7 @@ public class BlockController : MonoBehaviour {
 		NotificationCenter.Default.AddObserver("TouchUp", OnClickUp);
 	}
 
-	public void OnClickDown(object o)
+	private void OnClickDown(object o)
 	{
 		mouseDownPos.x = Input.mousePosition.x;
 		mouseDownPos.y = Input.mousePosition.y;
@@ -29,12 +29,12 @@ public class BlockController : MonoBehaviour {
 			//If the mouse was released left of where it was pressed, and it was outside the cancel threshold, move the block left. 
 			if(Input.mousePosition.x < mouseDownPos.x - swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector3.left);
+				currentBlock.ActivateBlock(Vector2.left);
 			}
-			//If the mouse was released right of where it was pressed, and it was outside the cacnel threshold, move the block right.
+			//If the mouse was released right of where it was pressed, and it was outside the cancel threshold, move the block right.
 			else if(Input.mousePosition.x > mouseDownPos.x + swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector3.right);
+				currentBlock.ActivateBlock(Vector2.right);
 			}
 		}
 
@@ -43,12 +43,12 @@ public class BlockController : MonoBehaviour {
 			//If the mouse was released down of where it was pressed, and it was outside the cancel threshold, move the block down. 
 			if(Input.mousePosition.y < mouseDownPos.y - swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector3.down);
+				currentBlock.ActivateBlock(Vector2.down);
 			}
-			//If the mouse was released up of where it was pressed, and it was outside the cacnel threshold, move the block up.
+			//If the mouse was released up of where it was pressed, and it was outside the cancel threshold, move the block up.
 			else if(Input.mousePosition.y > mouseDownPos.y + swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector3.up);
+				currentBlock.ActivateBlock(Vector2.up);
 			}
 		}
 	}

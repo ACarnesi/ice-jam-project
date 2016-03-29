@@ -4,12 +4,15 @@ using System.Collections.Generic;
 
 public class SceneController : MonoBehaviour 
 {
+	public bool interactable = true;
+
 	private RaycastHit2D hitInfo;
 	GameObject touchedObject;
 
 	void start()
 	{
-		
+		interactable = true;
+		NotificationCenter.Default.AddObserver("OnBlockEvent", SetInteractable);
 	}
 
 	void Update()
@@ -81,34 +84,36 @@ public class SceneController : MonoBehaviour
 
 		//If running in the unity editor, use mouse inputs
 		#if UNITY_EDITOR
-		if(Input.GetMouseButtonDown(0))
+		if(interactable)
 		{
-			hitInfo = Physics2D.Raycast(new Vector2(Camera.main.ScreenToWorldPoint(Input.mousePosition).x,Camera.main.ScreenToWorldPoint(Input.mousePosition).y), Vector2.zero, 0f);
-
-			if(hitInfo.collider != null)
+			if(Input.GetMouseButtonDown(0))
 			{
-				touchedObject = hitInfo.transform.gameObject;
-
-				if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+				hitInfo = Physics2D.Raycast(new Vector2(Camera.main.ScreenToWorldPoint(Input.mousePosition).x,Camera.main.ScreenToWorldPoint(Input.mousePosition).y), Vector2.zero, 0f);
+			
+				if(hitInfo.collider != null)
 				{
-					Block currentBlock = touchedObject.GetComponent<Block>();
-					NotificationCenter.Default.PostNotification("TouchDown", currentBlock);
-					Debug.Log("Notificatin Posted Down");
+					touchedObject = hitInfo.transform.gameObject;
+			
+					if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+					{
+						Block currentBlock = touchedObject.GetComponent<Block>();
+						NotificationCenter.Default.PostNotification("TouchDown", currentBlock);
+					}
+					else return;
 				}
-				else return;
 			}
-		}
-
-		if(Input.GetMouseButtonUp(0))
-		{
-			if(touchedObject != null)
+			
+			if(Input.GetMouseButtonUp(0))
 			{
-				if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+				if(touchedObject != null)
 				{
-					Block currentBlock = touchedObject.GetComponent<Block>();
-					NotificationCenter.Default.PostNotification("TouchUp", currentBlock);
-					Debug.Log("Notification Posted Up");
-				}		
+					if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+					{
+						Block currentBlock = touchedObject.GetComponent<Block>();
+						NotificationCenter.Default.PostNotification("TouchUp", currentBlock);
+						touchedObject = null;
+					}		
+				}
 			}
 		}
 		#endif
@@ -145,5 +150,11 @@ public class SceneController : MonoBehaviour
 //				}
 //			}
 //		}
+	}
+
+	public void SetInteractable(object o)
+	{
+		interactable = !interactable;
+		Debug.Log("Interactable: " + interactable);
 	}
 }
