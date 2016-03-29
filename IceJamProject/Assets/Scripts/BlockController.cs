@@ -8,7 +8,7 @@ public class BlockController : MonoBehaviour {
 	private SceneController sC;
 	private Vector2 mouseDownPos;
 
-	void Start()
+	void Awake()
 	{
 		NotificationCenter.Default.AddObserver("TouchDown", OnClickDown);
 		NotificationCenter.Default.AddObserver("TouchUp", OnClickUp);

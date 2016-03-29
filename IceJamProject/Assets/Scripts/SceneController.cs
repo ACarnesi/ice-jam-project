@@ -9,10 +9,15 @@ public class SceneController : MonoBehaviour
 	private RaycastHit2D hitInfo;
 	GameObject touchedObject;
 
-	void start()
+	void Awake()
 	{
 		interactable = true;
 		NotificationCenter.Default.AddObserver("OnBlockEvent", SetInteractable);
+	}
+
+	public void SetInteractable(object o)
+	{
+		interactable = !interactable;
 	}
 
 	void Update()
@@ -84,7 +89,7 @@ public class SceneController : MonoBehaviour
 
 		//If running in the unity editor, use mouse inputs
 		#if UNITY_EDITOR
-		if(interactable)
+		if(interactable == true)
 		{
 			if(Input.GetMouseButtonDown(0))
 			{
@@ -152,9 +157,5 @@ public class SceneController : MonoBehaviour
 //		}
 	}
 
-	public void SetInteractable(object o)
-	{
-		interactable = !interactable;
-		Debug.Log("Interactable: " + interactable);
-	}
+
 }
