@@ -45,7 +45,6 @@ public class Block : MonoBehaviour
 			direction = d;
 			isMoving = true;
 			NotificationCenter.Default.PostNotification("OnBlockEvent", null);
-			Debug.Log("dong");
 		}
 	}
 
@@ -63,7 +62,6 @@ public class Block : MonoBehaviour
 			transform.position += (vec3Dir * (hitInfo.distance - .0001f));
 			isMoving = false;
 			NotificationCenter.Default.PostNotification("OnBlockEvent", null);
-			Debug.Log("DING");
 		}
 		else
 		{

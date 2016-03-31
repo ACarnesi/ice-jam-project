@@ -29,7 +29,8 @@ public class BlockController : MonoBehaviour {
 			//If the mouse was released left of where it was pressed, and it was outside the cancel threshold, move the block left. 
 			if(Input.mousePosition.x < mouseDownPos.x - swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector2.left);
+//				currentBlock.ActivateBlock(Vector2.left);
+				currentBlock.ActivateBlock(-Vector2.right);
 			}
 			//If the mouse was released right of where it was pressed, and it was outside the cancel threshold, move the block right.
 			else if(Input.mousePosition.x > mouseDownPos.x + swipeThreshold)
@@ -43,7 +44,7 @@ public class BlockController : MonoBehaviour {
 			//If the mouse was released down of where it was pressed, and it was outside the cancel threshold, move the block down. 
 			if(Input.mousePosition.y < mouseDownPos.y - swipeThreshold)
 			{
-				currentBlock.ActivateBlock(Vector2.down);
+				currentBlock.ActivateBlock(-Vector2.up);
 			}
 			//If the mouse was released up of where it was pressed, and it was outside the cancel threshold, move the block up.
 			else if(Input.mousePosition.y > mouseDownPos.y + swipeThreshold)

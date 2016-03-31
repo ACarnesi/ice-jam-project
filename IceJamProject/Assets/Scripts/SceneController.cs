@@ -172,4 +172,9 @@ public class SceneController : MonoBehaviour
 		#endif
 	}
 
+	public void ButtonRestart()
+	{
+		Application.LoadLevel(Application.loadedLevelName);
+	}
+
 }
