@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class LoadSceneScript : MonoBehaviour {
 
 	public string name; //name of the level
+	public Button buton; //stores button
 
 	void Start () { // get the sprites stored in the gloabal object
 		GlobalSprite[] images = FindObjectsOfType(typeof(GlobalSprite)) as GlobalSprite[];
@@ -14,6 +15,11 @@ public class LoadSceneScript : MonoBehaviour {
 			} else {
 				GetComponent<Image>().sprite = image.buttonPic; 
 			}
+
+			buton = GetComponent<Button>();
+			var cb= buton.colors;
+			cb.pressedColor = image.pressColor;
+			buton.colors = cb;
 		}
 	}
 
