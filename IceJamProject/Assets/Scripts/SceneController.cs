@@ -14,7 +14,8 @@ public class SceneController : MonoBehaviour
 	void Awake()
 	{
 		interactable = true;
-		NotificationCenter.Default.AddObserver("OnBlockEvent", SetInteractable);
+		NotificationCenter.Default.AddObserver("OnBlockStop", SetInteractable);
+		NotificationCenter.Default.AddObserver("OnBlockMove", SetInteractable);
 		NotificationCenter.Default.AddObserver("OnGameOver", GameOver);
 		gameOverPanel.SetActive(false);
 	}

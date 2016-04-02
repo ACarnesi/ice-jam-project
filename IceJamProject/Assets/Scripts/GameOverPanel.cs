@@ -3,13 +3,18 @@ using System.Collections;
 
 public class GameOverPanel : MonoBehaviour {
 
+	public int perfectMoveCount;
+	public int currentMoveCount;
+
+
 	// Use this for initialization
 	void Start () {
-	
+		currentMoveCount = 0;
+		NotificationCenter.Default.AddObserver("OnBlockMove", MoveCount);
 	}
-	
-	// Update is called once per frame
-	void Update () {
-	
+
+	private void MoveCount(object o)
+	{
+		currentMoveCount++;
 	}
 }
