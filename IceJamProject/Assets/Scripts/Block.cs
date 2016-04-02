@@ -3,30 +3,21 @@ using System.Collections;
 
 public class Block : MonoBehaviour 
 {
-	public enum MoveDirection {Horizontal, Vertical};
+	public enum MoveDirection {Horizontal, Vertical, Both};
 
 	public MoveDirection moveDir = MoveDirection.Horizontal;
 	public float speed = 3.0f;
 
 	public bool isMoving = false;
-	public float raycastOffset;
+	public Vector2 raycastOffset;
 	public Vector2 direction;
 
 	void Start () 
 	{
 		isMoving = false;
 
-		if(this.tag == "MoveHoriz")
-		{
-			moveDir = MoveDirection.Horizontal;
-			raycastOffset = transform.localScale.x / 2;
-		}
-
-		else if(this.tag == "MoveVert")
-		{
-			moveDir = MoveDirection.Vertical;
-			raycastOffset = transform.localScale.y / 2;
-		}
+		//Because 2D raycasts return themselves, we must begin outside the object doing the raycast. This offset gives us the required distance. 
+		raycastOffset = new Vector2(transform.localScale.x / 2, transform.localScale.y / 2);
 	}
 
 	void Update()
@@ -48,15 +39,18 @@ public class Block : MonoBehaviour
 		}
 	}
 
-	private void MoveBlock()
+	//Moves the block a certain distance based on how much time has passed, and stops the block if it is going to collide with another object. 
+	public void MoveBlock()
 	{
+		//This vector 3 is used to edit the block's transform position.
 		Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
 
 		Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
 
 		RaycastHit2D hitInfo;
 
-		hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset + .0001f)), this.transform.position.y + (direction.y * (raycastOffset + .0001f))), direction, moveDist.magnitude);
+		// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
+		hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset.x + .0001f)), this.transform.position.y + (direction.y * (raycastOffset.y + .0001f))), direction, moveDist.magnitude);
 		if(hitInfo.collider != null)
 		{
 			transform.position += (vec3Dir * (hitInfo.distance - .0001f));

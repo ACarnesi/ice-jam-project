@@ -5,14 +5,18 @@ using System.Collections.Generic;
 public class SceneController : MonoBehaviour 
 {
 	public bool interactable = true;
+	public GameObject gameOverPanel;
 
 	private RaycastHit2D hitInfo;
-	GameObject touchedObject;
+	private GameObject touchedObject;
+	private int moveCount;
 
 	void Awake()
 	{
 		interactable = true;
 		NotificationCenter.Default.AddObserver("OnBlockEvent", SetInteractable);
+		NotificationCenter.Default.AddObserver("OnGameOver", GameOver);
+		gameOverPanel.SetActive(false);
 	}
 
 	void Update()
@@ -94,7 +98,7 @@ public class SceneController : MonoBehaviour
 				{
 					touchedObject = hitInfo.transform.gameObject;
 			
-					if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+					if(touchedObject.tag == "Block")
 					{
 						Block currentBlock = touchedObject.GetComponent<Block>();
 						NotificationCenter.Default.PostNotification("TouchDown", currentBlock);
@@ -107,7 +111,7 @@ public class SceneController : MonoBehaviour
 			{
 				if(touchedObject != null)
 				{
-					if(touchedObject.tag == "MoveHoriz" || touchedObject.tag == "MoveVert")
+					if(touchedObject.tag == "Block")
 					{
 						Block currentBlock = touchedObject.GetComponent<Block>();
 						NotificationCenter.Default.PostNotification("TouchUp", currentBlock);
@@ -159,6 +163,11 @@ public class SceneController : MonoBehaviour
 	public void SetInteractable(object o)
 	{
 		interactable = !interactable;
+	}
+
+	public void GameOver(object o)
+	{
+		gameOverPanel.SetActive(true);
 	}
 
 	public void ButtonExit()
