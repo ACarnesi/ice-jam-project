@@ -37,7 +37,7 @@ public class LoadSceneScript : MonoBehaviour {
 			UnityEditor.EditorApplication.isPlaying = false;
 		}
 		#else
-		Application.Quit;
+		Application.Quit();
 		#endif
 	}
 }

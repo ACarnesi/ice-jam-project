@@ -178,7 +178,7 @@ public class SceneController : MonoBehaviour
 			UnityEditor.EditorApplication.isPlaying = false;
 		}
 		#else
-		Application.Quit;
+		Application.Quit();
 		#endif
 	}
 
