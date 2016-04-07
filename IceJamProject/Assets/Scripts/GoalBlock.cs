@@ -25,7 +25,6 @@ public class GoalBlock : Block {
 
 	void OnTriggerStay2D(Collider2D col)
 	{
-		Debug.Log("We In Now Bois"); 
 		if(isMoving)
 		{
 			if(col.tag == "Goal")

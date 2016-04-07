@@ -167,8 +167,10 @@ public class SceneController : MonoBehaviour
 	}
 
 	public void GameOver(object o)
-	{
-		gameOverPanel.SetActive(true);
+	{	
+		if (o == null) {
+			gameOverPanel.SetActive(true);
+		}
 	}
 
 	public void ButtonExit()

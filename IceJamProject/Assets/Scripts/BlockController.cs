@@ -67,7 +67,7 @@ public class BlockController : MonoBehaviour {
 
 		else if(currentBlock.moveDir == Block.MoveDirection.Both)
 		{
-			Debug.Log(moveDir);
+			//Debug.Log(moveDir);
 			//If the mouse was released left of where it was pressed, and it was outside the cancel threshold, move the block left. 
 			if(moveDir >= -0.5f && moveDir <= 0.5f)
 			{
