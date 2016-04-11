@@ -34,6 +34,11 @@ public class GoalBlock : Block {
 					transform.position = col.transform.position;
 					isMoving = false;
 					isShrinking = true;
+
+					GUIControl[] thing = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+					foreach (GUIControl things in thing) {
+						things.GameOverbool = true; 
+					}
 				}
 			}
 		}

@@ -25,6 +25,11 @@ public class Block : MonoBehaviour
 		if(isMoving)
 		{
 			MoveBlock();
+
+			GUIControl[] things = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+			foreach (GUIControl thing in things) {
+				thing.moveCounter += 1;
+			}
 		}
 	}
 

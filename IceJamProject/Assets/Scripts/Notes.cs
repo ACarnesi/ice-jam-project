@@ -1,8 +1,8 @@
 ﻿/* What still needs to be Done
  * 
- * Win Screen script
+ * Win Screen script					(Done, BW)
  * 
- * Fix levels to fall in hole
+ * Fix levels to fall in hole			
  * 
  * Testing
  * 
@@ -14,10 +14,20 @@
  * 
  * Fix the levels
  * 
- * Fix the GUI
+ * Fix the GUI								(Done, BW)
  * 
  * Info on how to play the game
  * 
+ */
+
+/* Please Add this to the place where moves are stored
+ * Once added the End Gui will be complete
+ * 
+ GUIControl[] MC = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+			foreach (GUIControl MCs in MC) {
+				MCs.moveCounter += 1; 
+			}
+			
  */
 
 /* General Notes
@@ -34,11 +44,8 @@
  * 
  * Please Remove any debug changes (ex: if you disable an object make sure to enable it)
  * 
- * Canvas is streching on main levels
- * 
  * Raycasts Hit Trigger 2D must be unchecked! 
  * 			Edit -> Project Settings -> Physics2DSettings 
- * 
  */
 
 /* QA Notes
