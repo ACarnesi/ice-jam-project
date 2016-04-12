@@ -26,10 +26,10 @@ public class Block : MonoBehaviour
 		{
 			MoveBlock();
 
-			GUIControl[] things = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
-			foreach (GUIControl thing in things) {
-				thing.moveCounter += 1;
-			}
+//			GUIControl[] things = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+//			foreach (GUIControl thing in things) {
+//				thing.moveCounter += 1;
+//			}
 		}
 	}
 

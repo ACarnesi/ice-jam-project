@@ -9,8 +9,9 @@ public class GUIControl : MonoBehaviour {
 	public int BestScore; // should have the best score that the user can get
 
 	public Text Movestext;
-	public GameObject gameoverboard; 
+	public Text Finalmovestext;
 	public Text GOMovesText;
+	public GameObject gameoverboard; 
 
 	public RawImage Star1;
 	public RawImage Star2;
@@ -22,6 +23,7 @@ public class GUIControl : MonoBehaviour {
 	public bool GameOverbool; //refrenced by GoalBlock
 
 	void Start () {
+		NotificationCenter.Default.AddObserver("OnBlockMove", BlockMoved);
 		moveCounter = 0; 
 		GameOverbool = false;
 	}
@@ -32,6 +34,8 @@ public class GUIControl : MonoBehaviour {
 
 		if (GameOverbool == true) {
 			gameoverboard.active = true; 
+
+			Finalmovestext.text = "Moves: " + moveCounter;
 
 			#region starControl
 			Star1 = Star1.GetComponent<RawImage>();
@@ -72,7 +76,10 @@ public class GUIControl : MonoBehaviour {
 		} else {
 			gameoverboard.active = false; 
 		}
+	}
 
-
+	private void BlockMoved(object o)
+	{
+		moveCounter++;
 	}
 }
