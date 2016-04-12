@@ -2,17 +2,19 @@
  * 
  * Win Screen script					(Done, BW)
  * 
- * Fix levels to fall in hole			
+ * Fix levels to fall in hole, JeanPaul
  * 
  * Testing
  * 
  * Make so that when a player completes a level the level is saved inside lvl select
+ * 						Can wait until next due date!
  * 
  * Add facebook sharing
  * 
  * Art!
  * 
  * Fix the levels
+ * 						Can wait until the next due date
  * 
  * Fix the GUI								(Done, BW)
  * 

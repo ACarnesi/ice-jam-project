@@ -44,7 +44,7 @@ public class GUIControl : MonoBehaviour {
 				Star1.texture = cb;
 			} else {
 				var cb= Star1.texture;
-				cb = starFilled;
+				cb = starEmpty;
 				Star1.texture = cb;
 			}
 
@@ -54,7 +54,7 @@ public class GUIControl : MonoBehaviour {
 				Star2.texture = cb;
 			} else {
 				var cb= Star2.texture;
-				cb = starFilled;
+				cb = starEmpty;
 				Star2.texture = cb;
 			}
 
@@ -64,7 +64,7 @@ public class GUIControl : MonoBehaviour {
 				Star3.texture = cb;
 			} else {
 				var cb= Star3.texture;
-				cb = starFilled;
+				cb = starEmpty;
 				Star3.texture = cb;
 			} 
 			#endregion
