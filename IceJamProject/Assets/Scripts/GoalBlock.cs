@@ -39,7 +39,7 @@ public class GoalBlock : Block {
 		}
 		else
 		{
-			if(Vector3.Distance(col.transform.position, transform.position) <= col.transform.localScale.x)
+			if(Vector3.Distance(col.transform.position, transform.position) <= col.transform.localScale.x - .1f)
 			{
 				touchedGoal = true;
 			}
