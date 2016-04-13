@@ -16,7 +16,7 @@ public class SceneController : MonoBehaviour
 		interactable = true;
 		NotificationCenter.Default.AddObserver("OnBlockStop", SetInteractable);
 		NotificationCenter.Default.AddObserver("OnBlockMove", SetInteractable);
-		NotificationCenter.Default.AddObserver("OnGameOver", GameOver);
+//		NotificationCenter.Default.AddObserver("OnGameOver", GameOver);
 		gameOverPanel.SetActive(false);
 	}
 
@@ -166,12 +166,12 @@ public class SceneController : MonoBehaviour
 		interactable = !interactable;
 	}
 
-	public void GameOver(object o)
-	{	
-		if (o == null) {
-			gameOverPanel.SetActive(true);
-		}
-	}
+//	public void GameOver(object o)
+//	{	
+//		if (o == null) {
+//			gameOverPanel.SetActive(true);
+//		}
+//	}
 
 	public void ButtonExit()
 	{

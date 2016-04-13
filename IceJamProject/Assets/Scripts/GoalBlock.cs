@@ -5,10 +5,12 @@ public class GoalBlock : Block {
 
 	private float goalDist; 
 	private bool isShrinking;
+	public bool touchedGoal;
 
 	void Awake()
 	{
 		isShrinking = false;
+		touchedGoal = false;
 	}
 
 	void Update()
@@ -25,21 +27,21 @@ public class GoalBlock : Block {
 
 	void OnTriggerStay2D(Collider2D col)
 	{
-		if(isMoving)
+		if(touchedGoal)
 		{
-			if(col.tag == "Goal")
+			if(isMoving)
 			{
-				if((col.transform.position - transform.position).magnitude <= .2f)
+				if(col.tag == "Goal")
 				{
-					transform.position = col.transform.position;
-					isMoving = false;
-					isShrinking = true;
-
-					GUIControl[] thing = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
-					foreach (GUIControl things in thing) {
-						things.GameOverbool = true; 
-					}
+					ApproachGoal(col);
 				}
+			}
+		}
+		else
+		{
+			if(Vector3.Distance(col.transform.position, transform.position) <= col.transform.localScale.x)
+			{
+				touchedGoal = true;
 			}
 		}
 	}
@@ -54,8 +56,60 @@ public class GoalBlock : Block {
 			}
 			else
 			{
-				NotificationCenter.Default.PostNotification("OnGameOver", null);
+//				NotificationCenter.Default.PostNotification("OnGameOver", null);
+				GUIControl[] thing = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+				foreach (GUIControl things in thing) {
+					things.GameOverbool = true; 
+				}
 			}
+		}
+	}
+
+	protected new void MoveBlock()
+	{
+		if(!touchedGoal)
+		{
+			//This vector 3 is used to edit the block's transform position.
+			Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
+			
+			Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
+			
+			RaycastHit2D hitInfo;
+			
+			// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
+			hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset.x + .0001f)), this.transform.position.y + (direction.y * (raycastOffset.y + .0001f))), direction, moveDist.magnitude);
+			if(hitInfo.collider != null)
+			{
+				transform.position += (vec3Dir * (hitInfo.distance - .0001f));
+				isMoving = false;
+				NotificationCenter.Default.PostNotification("OnBlockStop", null);
+			}
+			else
+			{
+				transform.position += moveDist;
+			}
+		}
+	}
+
+	protected void ApproachGoal(Collider2D col)
+	{
+		//This vector 3 is used to edit the block's transform position.
+		Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
+		
+		Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
+		
+		RaycastHit2D hitInfo;
+		
+		// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
+		if(moveDist.magnitude >= Vector3.Distance(col.transform.position, transform.position))
+		{
+			transform.position = col.transform.position;
+			isMoving = false;
+			isShrinking = true;
+		}
+		else
+		{
+			transform.position += moveDist;
 		}
 	}
 }
