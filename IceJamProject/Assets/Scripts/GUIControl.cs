@@ -35,7 +35,7 @@ public class GUIControl : MonoBehaviour {
 		if (GameOverbool == true) {
 			gameoverboard.active = true; 
 
-			Finalmovestext.text = "Moves: " + moveCounter;
+			Finalmovestext.text = "" + moveCounter;
 
 			#region starControl
 			Star1 = Star1.GetComponent<RawImage>();
