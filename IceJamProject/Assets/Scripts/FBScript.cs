@@ -13,44 +13,7 @@ public class FBScript : MonoBehaviour {
 
 	void Awake()
 	{
-		if(!FB.IsInitialized)
-		{
-			FB.Init(SetInit, OnHideUnity);
-		}
-
-		else
-		{
-			HandleFBMenus(FB.IsLoggedIn);
-		}
-	}
-
-	void SetInit()
-	{
-
-		if(FB.IsLoggedIn)
-		{
-			Debug.Log("FB is logged in");
-		}
-			
-		else
-		{
-			Debug.Log("FB is not logged in");
-		}
-
-		HandleFBMenus(FB.IsLoggedIn);
-	}
-
-	void OnHideUnity(bool isGameShown)
-	{
-		if(!isGameShown)
-		{
-			Time.timeScale = 0;
-		}
-
-		else
-		{
-			Time.timeScale = 1;
-		}
+		FBManager.Instance.InitFB();
 	}
 
 	public void FBlogin()
@@ -73,6 +36,8 @@ public class FBScript : MonoBehaviour {
 		{
 			if(FB.IsLoggedIn)
 			{
+				FBManager.Instance.isLoggedIn = true;
+				FBManager.Instance.GetProfile();
 				Debug.Log("FB is logged in");
 			}
 
@@ -92,8 +57,27 @@ public class FBScript : MonoBehaviour {
 			loggedInPanel.SetActive(true);
 			loggedOutPanel.SetActive(false);
 
-			FB.API("/me?fields=first_name", HttpMethod.GET, DisplayUsername);
-			FB.API("/me/picture?type=square&height=128&width=128", HttpMethod.GET, DisplayProfilePic);
+			if(FBManager.Instance.profileName != null)
+			{
+				Text userName = usernameText.GetComponent<Text>();
+				userName.text = "Hi, " + FBManager.Instance.profileName;
+			}
+
+			else
+			{
+				StartCoroutine("WaitForProfileName");
+			}
+
+			if(FBManager.Instance.profilePic != null)
+			{
+				Image profilePic = profileImage.GetComponent<Image>();
+				profilePic.sprite = FBManager.Instance.profilePic;
+			}
+
+			else
+			{
+				StartCoroutine("WaitForProfilePic");
+			}
 		}
 
 		else
@@ -103,33 +87,23 @@ public class FBScript : MonoBehaviour {
 		}
 	}
 
-	void DisplayUsername(IResult result)
+	IEnumerator WaitForProfileName()
 	{
-
-		Text username = usernameText.GetComponent<Text>();
-
-		if(result.Error == null)
+		while(FBManager.Instance.profileName == null)
 		{
-			username.text = "Hi there, " + result.ResultDictionary["first_name"];
+			yield return null;
 		}
 
-		else
-		{
-			Debug.Log(result.Error);
-		}
-
+		HandleFBMenus(FBManager.Instance.isLoggedIn);
 	}
 
-	void DisplayProfilePic(IGraphResult result)
+	IEnumerator WaitForProfilePic()
 	{
-
-		if(result.Texture != null)
+		while(FBManager.Instance.profilePic == null)
 		{
-
-			Image profilePic = profileImage.GetComponent<Image>();
-
-			profilePic.sprite = Sprite.Create(result.Texture, new Rect(0,0,128,128), new Vector2());
-
+			yield return null;
 		}
+
+		HandleFBMenus(FBManager.Instance.isLoggedIn);
 	}
 }
