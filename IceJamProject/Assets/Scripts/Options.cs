@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class Options : MonoBehaviour {
+public class Options {
 
 	public int latestLevelBeat {get; set;}
 
-	private static Options _instance;
+	private static Options _instance = new Options();
 
 	public static Options Instance
 	{
@@ -13,8 +13,7 @@ public class Options : MonoBehaviour {
 		{
 			if(_instance == null)
 			{
-				GameObject Options = new GameObject ("CompletionTracker");
-				Options.AddComponent<Options>();
+				Options Options = new Options();
 			}
 
 			return _instance;
@@ -23,8 +22,8 @@ public class Options : MonoBehaviour {
 
 	void Awake()
 	{
-		DontDestroyOnLoad(this.gameObject);
 		_instance = this;
+		InitializePrefs();
 	}
 
 	//Initializes options by loading from PlayerPref, or setting to default values if a key doesn't exist already in PlayerPref

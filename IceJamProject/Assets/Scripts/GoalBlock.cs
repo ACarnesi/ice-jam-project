@@ -45,26 +45,7 @@ public class GoalBlock : Block {
 			}
 		}
 	}
-
-	private void Shrink()
-	{
-		if(isShrinking)
-		{
-			if(transform.localScale.magnitude >= .05f)
-			{
-				transform.localScale -= Vector3.one * Time.deltaTime;
-			}
-			else
-			{
-//				NotificationCenter.Default.PostNotification("OnGameOver", null);
-				GUIControl[] thing = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
-				foreach (GUIControl things in thing) {
-					things.GameOverbool = true; 
-				}
-			}
-		}
-	}
-
+		
 	protected new void MoveBlock()
 	{
 		if(!touchedGoal)
@@ -110,6 +91,27 @@ public class GoalBlock : Block {
 		else
 		{
 			transform.position += moveDist;
+		}
+	}
+
+	private void Shrink()
+	{
+		if(isShrinking)
+		{
+			if(transform.localScale.magnitude >= .05f)
+			{
+				transform.localScale -= Vector3.one * Time.deltaTime;
+			}
+			else
+			{
+				//				NotificationCenter.Default.PostNotification("OnGameOver", null);
+				GUIControl[] thing = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
+				foreach (GUIControl things in thing) {
+					things.GameOverbool = true; 
+				}
+				Debug.Log(Options.Instance.latestLevelBeat.ToString());
+				NotificationCenter.Default.PostNotification("OnGameOver");
+			}
 		}
 	}
 }

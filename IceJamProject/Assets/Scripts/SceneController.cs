@@ -176,7 +176,11 @@ public class SceneController : MonoBehaviour
 
 	public void GameOver(object o)
 	{	
-		Options.Instance.latestLevelBeat = levelNum;
+		if(levelNum > Options.Instance.latestLevelBeat)
+		{
+			Options.Instance.latestLevelBeat = levelNum;
+			Options.Instance.SavePrefs();
+		}
 	}
 
 	public void ButtonExit()
