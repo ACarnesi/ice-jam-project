@@ -16,6 +16,12 @@ public class BlockController : MonoBehaviour {
 		NotificationCenter.Default.AddObserver("TouchUp", OnClickUp);
 	}
 
+	void OnDestroy()
+	{
+		NotificationCenter.Default.RemoveObserver("TouchDown", OnClickDown);
+		NotificationCenter.Default.RemoveObserver("TouchUp", OnClickUp);
+	}
+
 	private void OnClickDown(object o)
 	{
 		mouseDownPos.x = Input.mousePosition.x;

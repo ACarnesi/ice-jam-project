@@ -162,6 +162,13 @@ public class SceneController : MonoBehaviour
 		}
 	}
 		
+	void OnDestroy()
+	{
+		NotificationCenter.Default.RemoveObserver("OnBlockStop", SetInteractable);
+		NotificationCenter.Default.RemoveObserver("OnBlockMove", SetInteractable);
+		NotificationCenter.Default.RemoveObserver("OnGameOver", GameOver);
+	}
+
 	public void SetInteractable(object o)
 	{
 		interactable = !interactable;

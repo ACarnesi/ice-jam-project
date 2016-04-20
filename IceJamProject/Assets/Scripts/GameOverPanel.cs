@@ -13,6 +13,11 @@ public class GameOverPanel : MonoBehaviour {
 		NotificationCenter.Default.AddObserver("OnBlockMove", MoveCount);
 	}
 
+	void OnDestroy()
+	{
+		NotificationCenter.Default.RemoveObserver("OnBlockMove", MoveCount);
+	}
+
 	private void MoveCount(object o)
 	{
 		currentMoveCount++;
