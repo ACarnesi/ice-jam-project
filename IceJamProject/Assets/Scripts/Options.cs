@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class Options {
+public class Options : MonoBehaviour {
 
 	public int latestLevelBeat {get; set;}
 
-	private static Options _instance = new Options();
+	private static Options _instance;
 
 	public static Options Instance
 	{
@@ -13,7 +13,8 @@ public class Options {
 		{
 			if(_instance == null)
 			{
-				Options Options = new Options();
+				GameObject om = new GameObject ("OptionsController");
+				om.AddComponent<Options>();
 			}
 
 			return _instance;
@@ -22,7 +23,9 @@ public class Options {
 
 	void Awake()
 	{
+		DontDestroyOnLoad(this.gameObject);
 		_instance = this;
+
 		InitializePrefs();
 	}
 
@@ -32,6 +35,12 @@ public class Options {
 		if(PlayerPrefs.HasKey("LatestLevelBeat"))
 		{
 			latestLevelBeat = PlayerPrefs.GetInt("LatestLevelBeat");
+			Debug.Log(latestLevelBeat);
+		}
+		else
+		{
+			latestLevelBeat = 0;
+			PlayerPrefs.SetInt("LatestLevelBeat", latestLevelBeat);
 		}
 	}
 

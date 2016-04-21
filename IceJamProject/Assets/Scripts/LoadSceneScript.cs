@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ public class LoadSceneScript : MonoBehaviour {
 	void Start () { // get the sprites stored in the gloabal object
 		GlobalSprite[] images = FindObjectsOfType(typeof(GlobalSprite)) as GlobalSprite[];
 		foreach (GlobalSprite image in images) {
-			if (name == "" || levelIndex >= Options.Instance.latestLevelBeat) {
+			if (name == "" || levelIndex > Options.Instance.latestLevelBeat) {
 				GetComponent<Image>().sprite = image.disabledPic;
 			} else {
 				GetComponent<Image>().sprite = image.buttonPic; 
@@ -25,7 +26,7 @@ public class LoadSceneScript : MonoBehaviour {
 	}
 
 	public void LoadLvL () { //goes to the level stored in name
-		if (name == "" || levelIndex >= Options.Instance.latestLevelBeat) {
+		if (name == "" || levelIndex > Options.Instance.latestLevelBeat) {
 			Debug.Log("Locked");
 		} else { 
 			Application.LoadLevel(name); //	This does not check if the name exist! If the level does not match the string then there will be errors!
@@ -40,5 +41,31 @@ public class LoadSceneScript : MonoBehaviour {
 		#else
 		Application.Quit();
 		#endif
+	}
+
+	public void NextLvl()
+	{
+		int nextLevel = SceneManager.GetActiveScene().buildIndex + 1;
+		if(SceneManager.GetSceneAt(nextLevel) != null)
+		{
+			SceneManager.LoadScene(nextLevel);
+		}
+		else
+		{
+			Debug.Log("Level desn't Exist");
+		}
+	}
+
+	public void LatestLevel()
+	{
+		int latestLevel = Options.Instance.latestLevelBeat + 2;
+		if(SceneManager.GetSceneAt(latestLevel) != null)
+		{
+			SceneManager.LoadScene(latestLevel);
+		}
+		else
+		{
+			Debug.Log("Level desn't Exist");
+		}
 	}
 }

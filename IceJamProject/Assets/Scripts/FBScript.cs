@@ -14,6 +14,7 @@ public class FBScript : MonoBehaviour {
 	void Awake()
 	{
 		FBManager.Instance.InitFB();
+		HandleFBMenus(FB.IsLoggedIn);
 	}
 
 	public void FBlogin()
