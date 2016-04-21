@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+//using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine.UI;
 
@@ -45,10 +45,13 @@ public class LoadSceneScript : MonoBehaviour {
 
 	public void NextLvl()
 	{
-		int nextLevel = SceneManager.GetActiveScene().buildIndex + 1;
-		if(SceneManager.GetSceneAt(nextLevel) != null)
+		int nextLevel = Application.loadedLevel + 1;
+//		int nextLevel = SceneManager.GetActiveScene().buildIndex + 1;
+//		if(SceneManager.GetSceneAt(nextLevel) != null)
+		if(Application.CanStreamedLevelBeLoaded(nextLevel))
 		{
-			SceneManager.LoadScene(nextLevel);
+//			SceneManager.LoadScene(nextLevel);
+			Application.LoadLevel (nextLevel);
 		}
 		else
 		{
@@ -59,9 +62,11 @@ public class LoadSceneScript : MonoBehaviour {
 	public void LatestLevel()
 	{
 		int latestLevel = Options.Instance.latestLevelBeat + 2;
-		if(SceneManager.GetSceneAt(latestLevel) != null)
+//		if(SceneManager.GetSceneAt(latestLevel) != null)
+		if(Application.CanStreamedLevelBeLoaded(latestLevel))
 		{
-			SceneManager.LoadScene(latestLevel);
+//			SceneManager.LoadScene(latestLevel);
+			Application.LoadLevel (latestLevel);
 		}
 		else
 		{
