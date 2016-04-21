@@ -2,34 +2,29 @@
  * 
  * Win Screen script					(Done, BW)
  * 
- * Fix levels to fall in hole, JeanPaul
+ * Fix levels to fall in hole, JeanPaul 
+ * 				make 6 new levels each!
  * 
- * Testing
+ * Testing								
  * 
  * Make so that when a player completes a level the level is saved inside lvl select
- * 						Can wait until next due date!
+ * 		Can wait until next due date!
+ * 										(Done)
  * 
- * Add facebook sharing
+ * Add facebook sharing					(Mostly Done)
  * 
- * Art!
+ * Fix Face book, take out of demo mode?
+ * 
+ * Art!									(mostly donish, if JP gives new art need to update art)
+ * 						
  * 
  * Fix the levels
  * 						Can wait until the next due date
  * 
  * Fix the GUI								(Done, BW)
  * 
- * Info on how to play the game
+ * Info on how to play the game				(Done, BW)
  * 
- */
-
-/* Please Add this to the place where moves are stored
- * Once added the End Gui will be complete
- * 
- GUIControl[] MC = FindObjectsOfType(typeof(GUIControl)) as GUIControl[];
-			foreach (GUIControl MCs in MC) {
-				MCs.moveCounter += 1; 
-			}
-			
  */
 
 /* General Notes
@@ -53,9 +48,4 @@
 /* QA Notes
  * 
  * Check movement
- * 
- * 
- * 
- * 
- * 
  */ 
