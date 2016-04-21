@@ -17,7 +17,7 @@ public class Block : MonoBehaviour
 		isMoving = false;
 
 		//Because 2D raycasts return themselves, we must begin outside the object doing the raycast. This offset gives us the required distance. 
-		raycastOffset = new Vector2(transform.localScale.x / 2, transform.localScale.y / 2);
+		//raycastOffset = new Vector2(transform.localScale.x / 2, transform.localScale.y / 2);
 	}
 
 	void Update()
