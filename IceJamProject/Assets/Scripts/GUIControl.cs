@@ -80,11 +80,11 @@ public class GUIControl : MonoBehaviour {
 
 	void OnDestroy()
 	{
-		NotificationCenter.Default.RemoveObserver("OnBlockMove", BlockMoved);
+		NotificationCenter.Default.RemoveObserver("OnBlockStop", BlockMoved);
 	}
 
 	private void BlockMoved(object o)
 	{
-		moveCounter++;
+			moveCounter++;
 	}
 }

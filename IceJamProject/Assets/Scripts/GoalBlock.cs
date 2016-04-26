@@ -46,29 +46,30 @@ public class GoalBlock : Block {
 		}
 	}
 		
-	protected new void MoveBlock()
+	protected override void MoveBlock()
 	{
 		if(!touchedGoal)
 		{
-			//This vector 3 is used to edit the block's transform position.
-			Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
-			
-			Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
-			
-			RaycastHit2D hitInfo;
-			
-			// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
-			hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset.x + .0001f)), this.transform.position.y + (direction.y * (raycastOffset.y + .0001f))), direction, moveDist.magnitude);
-			if(hitInfo.collider != null)
-			{
-				transform.position += (vec3Dir * (hitInfo.distance - .0001f));
-				isMoving = false;
-				NotificationCenter.Default.PostNotification("OnBlockStop", null);
-			}
-			else
-			{
-				transform.position += moveDist;
-			}
+			base.MoveBlock();
+//			//This vector 3 is used to edit the block's transform position.
+//			Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
+//			
+//			Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
+//			
+//			RaycastHit2D hitInfo;
+//			
+//			// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
+//			hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (direction.x * (raycastOffset.x + .0001f)), this.transform.position.y + (direction.y * (raycastOffset.y + .0001f))), direction, moveDist.magnitude);
+//			if(hitInfo.collider != null)
+//			{
+//				transform.position += (vec3Dir * (hitInfo.distance - .0001f));
+//				isMoving = false;
+//				NotificationCenter.Default.PostNotification("OnBlockStop", null);
+//			}
+//			else
+//			{
+//				transform.position += moveDist;
+//			}
 		}
 	}
 
@@ -109,7 +110,6 @@ public class GoalBlock : Block {
 				foreach (GUIControl things in thing) {
 					things.GameOverbool = true; 
 				}
-				Debug.Log(Options.Instance.latestLevelBeat.ToString());
 				NotificationCenter.Default.PostNotification("OnGameOver");
 			}
 		}

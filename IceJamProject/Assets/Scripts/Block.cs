@@ -12,6 +12,8 @@ public class Block : MonoBehaviour
 	public Vector2 raycastOffset;
 	public Vector2 direction;
 
+	private float distTravelled;
+
 	void Start () 
 	{
 		isMoving = false;
@@ -36,16 +38,26 @@ public class Block : MonoBehaviour
 	//Move the block in the direction of the Vector passed in until it collides with another object
 	public void ActivateBlock(Vector2 d)
 	{
+		//This vector 3 is used to edit the block's transform position.
+		Vector3 vec3Dir = new Vector3(1*d.x, 1*d.y, 0);
+
+		Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
+
+		RaycastHit2D hitInfo;
 		if(!isMoving)
 		{
-			direction = d;
-			isMoving = true;
-			NotificationCenter.Default.PostNotification("OnBlockMove", null);
+			hitInfo = Physics2D.Raycast(new Vector2(this.transform.position.x + (d.x * (raycastOffset.x + .0001f)), this.transform.position.y + (d.y * (raycastOffset.y + .0001f))), d, moveDist.magnitude);
+			if(hitInfo.collider == null)
+			{
+				direction = d;
+				isMoving = true;
+				NotificationCenter.Default.PostNotification("OnBlockMove", null);
+			}
 		}
 	}
 
 	//Moves the block a certain distance based on how much time has passed, and stops the block if it is going to collide with another object. 
-	public void MoveBlock()
+	protected virtual void MoveBlock()
 	{
 		//This vector 3 is used to edit the block's transform position.
 		Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
@@ -59,11 +71,15 @@ public class Block : MonoBehaviour
 		if(hitInfo.collider != null)
 		{
 			transform.position += (vec3Dir * (hitInfo.distance - .0001f));
+
+			distTravelled += (vec3Dir * (hitInfo.distance - .0001f)).magnitude;
 			isMoving = false;
 			NotificationCenter.Default.PostNotification("OnBlockStop", null);
+			distTravelled = 0;
 		}
 		else
 		{
+			distTravelled += moveDist.magnitude;
 			transform.position += moveDist;
 		}
 	}
