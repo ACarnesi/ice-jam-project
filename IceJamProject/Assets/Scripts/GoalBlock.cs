@@ -79,9 +79,7 @@ public class GoalBlock : Block {
 		Vector3 vec3Dir = new Vector3(1*direction.x, 1*direction.y, 0);
 		
 		Vector3 moveDist = vec3Dir * speed * Time.deltaTime;
-		
-		RaycastHit2D hitInfo;
-		
+				
 		// We raycast just bearly beyond our raycast offset distance to ensure we do not hit the object performing the raycast. 
 		if(moveDist.magnitude >= Vector3.Distance(col.transform.position, transform.position))
 		{
