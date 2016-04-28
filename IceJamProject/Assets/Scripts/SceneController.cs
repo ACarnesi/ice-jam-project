@@ -133,10 +133,4 @@ public class SceneController : MonoBehaviour
 	{
 		Application.LoadLevel(Application.loadedLevelName);
 	}
-
-	public void ButtonShare()
-	{
-		FBManager.Instance.Share();
-	}
-
 }
