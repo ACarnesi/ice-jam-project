@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: a89f39851ff6e8b4f8a65e8f588f8685
+folderAsset: yes
+timeCreated: 1459974005
+licenseType: Pro
+PluginImporter:
+  serializedVersion: 1
+  iconMap: {}
+  executionOrder: {}
+  isPreloaded: 0
+  platformData:
+    Any:
+      enabled: 1
+      settings: {}
+    Editor:
+      enabled: 0
+      settings:
+        DefaultValueInitialized: true
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
