@@ -108,7 +108,9 @@ public class GoalBlock : Block {
 				foreach (GUIControl things in thing) {
 					things.GameOverbool = true; 
 				}
+				SoundManager.instance.soundAudioSource.Play();
 				NotificationCenter.Default.PostNotification("OnGameOver");
+				isShrinking = false;
 			}
 		}
 	}

@@ -75,6 +75,7 @@ public class Block : MonoBehaviour
 			distTravelled += (vec3Dir * (hitInfo.distance - .0001f)).magnitude;
 			isMoving = false;
 			NotificationCenter.Default.PostNotification("OnBlockStop", null);
+			SoundManager.instance.soundAudioSource.Play();
 			distTravelled = 0;
 		}
 		else
