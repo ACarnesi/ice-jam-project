@@ -24,7 +24,7 @@ public class SceneController : MonoBehaviour
 	void Update()
 	{
 		//If running in the unity editor, use mouse inputs
-		#if UNITY_EDITOR
+		#if UNITY_EDITOR || UNITY_STANDALONE_WIN
 		if(interactable == true)
 		{
 			if(Input.GetMouseButtonDown(0))
